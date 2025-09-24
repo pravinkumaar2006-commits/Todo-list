@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List - Task Manager</title>
+    <meta name="description" content="A modern, responsive todo list application with dark theme">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="favicon.png">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <h1 class="header-title">
+                <img src="favicon.png" width =50px>
+                Todo List
+            </h1>
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-number" id="total-tasks">0</span>
+                    <span class="stat-label">Total</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="completed-tasks">0</span>
+                    <span class="stat-label">Completed</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="pending-tasks">0</span>
+                    <span class="stat-label">Pending</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Add Task Form -->
+        <div class="add-task-section">
+            <form id="add-task-form" class="add-task-form" role="form" aria-label="Add new task">
+                <div class="input-group">
+                    <input 
+                        type="text" 
+                        id="task-input" 
+                        class="task-input" 
+                        placeholder="What needs to be done?"
+                        maxlength="200"
+                        required
+                        aria-label="Task description"
+                    >
+                    <button type="submit" class="add-btn" aria-label="Add task">
+                        <span class="btn-text">Add Task</span>
+                        <span class="btn-icon">+</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Search and Filter Section -->
+        <div class="filter-section">
+            <div class="search-container">
+                <input 
+                    type="text" 
+                    id="search-input" 
+                    class="search-input" 
+                    placeholder="Search tasks..."
+                    aria-label="Search tasks"
+                >
+            </div>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all" aria-label="Show all tasks">All</button>
+                <button class="filter-btn" data-filter="pending" aria-label="Show pending tasks">Pending</button>
+                <button class="filter-btn" data-filter="completed" aria-label="Show completed tasks">Completed</button>
+            </div>
+        </div>
+
+        <!-- Tasks List -->
+        <main class="tasks-section">
+            <div id="tasks-container" class="tasks-container" role="main" aria-label="Tasks list">
+                <!-- Tasks will be dynamically inserted here -->
+            </div>
+            
+            <!-- Empty State -->
+            <div id="empty-state" class="empty-state" style="display: none;">
+                <div class="empty-icon">📝</div>
+                <h3 class="empty-title">No tasks yet!</h3>
+                <p class="empty-message">Add your first task to get started with your productivity journey.</p>
+            </div>
+
+            <!-- No Results State -->
+            <div id="no-results" class="empty-state" style="display: none;">
+                <div class="empty-icon">🔍</div>
+                <h3 class="empty-title">No matching tasks</h3>
+                <p class="empty-message">Try adjusting your search or filter criteria.</p>
+            </div>
+        </main>
+
+        <!-- Clear Completed Button -->
+        <div class="actions-section">
+            <button id="clear-completed" class="clear-btn" style="display: none;" aria-label="Clear all completed tasks">
+                Clear Completed Tasks
+            </button>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="edit-modal" class="modal" style="display: none;" role="dialog" aria-labelledby="modal-title" aria-hidden="true">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Edit Task</h2>
+                <button class="modal-close" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="edit-task-form">
+                    <input 
+                        type="text" 
+                        id="edit-task-input" 
+                        class="edit-input"
+                        maxlength="200"
+                        required
+                        aria-label="Edit task description"
+                    >
+                    <div class="modal-actions">
+                        <button type="button" class="btn-cancel">Cancel</button>
+                        <button type="submit" class="btn-save">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
